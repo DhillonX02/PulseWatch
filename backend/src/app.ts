@@ -1,11 +1,14 @@
 import express from "express";
 import cors from "cors";
 
+import monitorRoutes from "./routes/monitor.routes";
+
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+
 
 // Root route
 app.get("/", (_req, res) => {
@@ -22,5 +25,8 @@ app.get("/health", (_req, res) => {
     service: "pulsewatch-backend",
   });
 });
+
+// Monitor routes
+app.use("/api/monitors", monitorRoutes);
 
 export default app;
