@@ -3,6 +3,11 @@ import cors from "cors";
 
 import monitorRoutes from "./routes/monitor.routes";
 
+import {
+  notFoundHandler,
+  errorHandler,
+} from "./middleware/error.middleware";
+
 const app = express();
 
 // Middleware
@@ -28,5 +33,9 @@ app.get("/health", (_req, res) => {
 
 // Monitor routes
 app.use("/api/monitors", monitorRoutes);
+
+app.use(notFoundHandler);
+
+app.use(errorHandler);
 
 export default app;
